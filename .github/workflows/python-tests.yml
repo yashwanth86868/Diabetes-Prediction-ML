@@ -9,11 +9,9 @@ on:
 
 jobs:
   test:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -27,17 +25,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run Pytest      - name: Build Backend Docker Image
+      - name: Run Pytest
+        run: |
+          python -m pytest -v
+
+      - name: Build Backend Docker Image
         run: |
           docker build -f Dockerfile.backend -t diabetes-backend .
 
       - name: Build Frontend Docker Image
         run: |
           docker build -f Dockerfile.frontend -t diabetes-frontend .
-
-
-
-
-
-        run: |
-          python -m pytest -v
